@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="rule_project_task_followers_access" model="ir.rule">
+            <name>Quyền xem và sửa Task được theo dõi</name>
+            <model_id ref="project.model_project_task"/>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+            <field name="domain_force">
+                ['|', '|',
+                    ('message_partner_ids', 'in', [user.partner_id.id]),
+                    ('assigner_id', '=', user.id),
+                    ('create_uid', '=', user.id)]
+            </field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="rule_project_task_only_assigner_can_unlink" model="ir.rule">
+            <name>Chỉ Người tạo hoặc Người giao việc mới có quyền xóa</name>
+            <model_id ref="project.model_project_task"/>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+            <field name="domain_force">
+                ['|', ('assigner_id', '=', user.id), ('create_uid', '=', user.id)]
+            </field>
+            <field name="perm_read" eval="False"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <record id="rule_project_task_manager_all" model="ir.rule">
+            <name>Quản trị viên Project thấy tất cả Task</name>
+            <model_id ref="project.model_project_task"/>
+            <field name="groups" eval="[(4, ref('project.group_project_manager'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <record id="rule_project_task_kpi_line_assigner_write" model="ir.rule">
+            <field name="name">Assigner can edit KPI lines</field>
+            <field name="model_id" ref="model_project_task_kpi_line"/>
+            <field name="domain_force">[('task_id.assigner_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('project.group_project_user'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+    </data>
+</odoo>

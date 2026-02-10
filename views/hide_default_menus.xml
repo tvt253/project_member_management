@@ -1,0 +1,13 @@
+<odoo>
+    <data>
+        <record id="project.menu_main_pm" model="ir.ui.menu">
+            <field> name="active" eval="False"</field>
+            <attribute name="groups">base.group_no_one</attribute>
+        </record>
+
+        <record id="project.menu_project_report" model="ir.ui.menu">
+            <field> name="active" eval="False"</field>
+            <attribute name="groups">base.group_no_one</attribute>
+        </record>
+    </data>
+</odoo>

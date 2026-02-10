@@ -1,0 +1,38 @@
+<odoo noupdate="0">
+
+    <record id="project_task_type_new" model="project.task.type">
+        <field name="name">Mới</field>
+        <field name="default_state">01_in_progress</field>
+        <field name="case_default" eval="True"/>
+        <field name="sequence">1</field>
+    </record>
+
+    <record id="project_task_type_progress" model="project.task.type">
+        <field name="name">Đang thực hiện</field>
+        <field name="default_state">01_in_progress</field>
+        <field name="case_default" eval="True"/>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="project_task_type_waiting_approve" model="project.task.type">
+        <field name="name">Chờ duyệt</field>
+        <field name="default_state">04_waiting_normal</field>
+        <field name="case_default" eval="True"/>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="project_task_type_done" model="project.task.type">
+        <field name="name">Hoàn thành</field>
+        <field name="default_state">1_done</field>
+        <field name="case_default" eval="True"/>
+        <field name="sequence">30</field>
+    </record>
+
+    <record id="project_task_type_canceled" model="project.task.type">
+        <field name="name">Hủy</field>
+        <field name="default_state">1_canceled</field>
+        <field name="case_default" eval="True"/>
+        <field name="sequence">40</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_project_task_kpi_line_all_test,project.task.kpi.line.all,model_project_task_kpi_line,base.group_user,1,1,1,1
+access_project_task_kpi_individual_report_wizard,project.task.kpi.individual.report.wizard,model_project_task_kpi_individual_report_wizard,base.group_user,1,1,1,1
+access_project_task_kpi_department_report_wizard,project.task.kpi.department.report.wizard,model_project_task_kpi_department_report_wizard,base.group_user,1,1,1,1
+access_project_task_kpi_report_base,project.task.kpi.report.base,model_project_task_kpi_report_base,base.group_user,1,1,1,1

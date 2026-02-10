@@ -1,0 +1,12 @@
+/* Làm đẹp vùng Sheet của Form */
+.o_form_sheet {
+    background-color: #f8f9fa !important; /* Màu nền sheet nhạt */
+}
+
+/* Tùy chỉnh các ô Input Text */
+.custom_kpi_input {
+    background-color: #ffffff !important;
+    border: 1px solid #dee2e6 !important;
+    border-radius: 4px !important;
+    padding: 10px !important;
+}

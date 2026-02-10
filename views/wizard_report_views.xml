@@ -1,0 +1,40 @@
+<odoo>
+    <data>
+        <record id="view_kpi_individual_report_form" model="ir.ui.view">
+            <field name="name">kpi.individual.report.form</field>
+            <field name="model">project.task.kpi.individual.report.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Báo cáo KPI Cá nhân">
+                    <group>
+                        <group>
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                        </group>
+                        <group><field name="member_ids" widget="many2many_tags"/></group>
+                    </group>
+                    <footer>
+                        <button name="action_export_excel" string="Tải báo cáo" type="object" class="btn-primary"/>
+                        <button string="Hủy" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_kpi_department_report_form" model="ir.ui.view">
+            <field name="name">kpi.department.report.form</field>
+            <field name="model">project.task.kpi.department.report.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Báo cáo KPI Phòng ban">
+                    <group>
+                        <group><field name="start_date"/><field name="end_date"/></group>
+                        <group><field name="department_ids" widget="many2many_tags"/></group>
+                    </group>
+                    <footer>
+                        <button name="action_export_excel" string="Tải Báo cáo" type="object" class="btn-primary"/>
+                        <button string="Hủy" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

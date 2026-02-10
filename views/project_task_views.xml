@@ -1,0 +1,102 @@
+<odoo>
+    <data>
+        <record id="view_task_form_work_kpi" model="ir.ui.view">
+            <field name="name">project.task.form.work.kpi</field>
+            <field name="model">project.task</field>
+            <field name="arch" type="xml">
+                <form string="Giao công việc">
+                    <header>
+                        <button name="action_start_working" string="Bắt đầu xử lý" type="object"
+                                class="oe_highlight" invisible="task_state_kpi != 'new' or is_assignee == False"/>
+
+                        <button name="action_submit_for_approval" string="Gửi duyệt" type="object"
+                                class="oe_highlight" invisible="task_state_kpi != 'in_progress'"/>
+
+                        <button name="action_approve" string="Phê duyệt" type="object"
+                                class="oe_highlight" invisible="task_state_kpi != 'waiting' or is_assigner == False"
+                                confirm="Công việc sẽ được phê duyệt và chốt KPI?"/>
+
+                        <button name="action_reject" string="Từ chối" type="object"
+                                invisible="task_state_kpi != 'waiting' or is_assigner == False"
+                                confirm="Công việc chưa hoàn thành cần làm lại?"/>
+
+                        <field name="task_state_kpi" widget="statusbar" statusbar_visible="new,in_progress,waiting,done,canceled"/>
+                    </header>
+                    <sheet readonly="task_state_kpi in ('done', 'canceled')">
+                        <group name="top_info">
+                            <group>
+                                <field name="project_id" string="Nhóm công việc" required="1" options="{'no_open': True, 'no_create': True}"/>
+                                <field name="user_ids" widget="many2many_avatar_user" string="Xử lý chính" required="1"/>
+                                <field name="collaborator_ids" widget="many2many_tags" string="Phối hợp" options="{'color_field': 'color'}"/>
+                            </group>
+                            <group>
+                                <field name="assigner_id" required="1" options="{'no_open': True, 'no_create': True}"/>
+                                <field name="date_deadline" string="Hạn cuối" required="1"/>
+                                <field name="submit_date" string="TG hoàn thành" readonly="1" force_save="1" invisible="task_state_kpi == 'new'"/>
+                                <field name="attachment_ids" widget="many2many_binary" string="File đính kèm"/>
+                            </group>
+                        </group>
+
+                        <div class="mt-3">
+                            <label for="assignment_detail" style="font-weight: bold; font-size: 1.1em;"/>
+                            <field name="assignment_detail"
+                                   placeholder="Mô tả chi tiết yêu cầu..."
+                                   readonly="uid != assigner_id"
+                                   required="1"/>
+                        </div>
+
+                        <div class="mt-3" invisible="task_state_kpi == 'new'">
+                            <label for="result_detail" style="font-weight: bold; font-size: 1.1em;"/>
+                            <field name="is_editable_result" invisible="1"/>
+                            <field name="result_detail"
+                                   placeholder="Nhập báo cáo kết quả ..."/>
+                        </div>
+
+                        <notebook class="mt-4">
+                            <page string="Bảng KPI" name="kpi_evaluation">
+                                <field name="kpi_line_ids" readonly="uid != assigner_id">
+                                    <list editable="bottom" create="0" delete="0">
+                                        <field name="member_id" readonly="1" force_save="1"/>
+                                        <field name="role" widget="badge" decoration-info="role == 'main'" decoration-muted="role == 'collab'" force_save="1"/>
+                                        <field name="planned_score" string="Điểm KPI" required="1" force_save="1"/>
+                                        <field name="actual_score" string="Điểm chấm" force_save="1"/>
+                                        <field name="note" string="Ghi chú/Nhận xét" force_save="1"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+
+<!--                    <div class="oe_chatter">-->
+<!--                        <field name="message_follower_ids" invisible="1"/>-->
+<!--                        <field name="message_ids" widget="mail_thread"/>-->
+<!--                    </div>-->
+                </form>
+            </field>
+        </record>
+
+        <record id="view_task_list_work_kpi" model="ir.ui.view">
+            <field name="name">project.task.list.work.kpi</field>
+            <field name="model">project.task</field>
+            <field name="arch" type="xml">
+                <list string="Danh sách công việc" decoration-danger="date_deadline and date_deadline &lt; current_date and task_state_kpi not in ('done', 'canceled')">
+
+                    <field name="priority" widget="priority" optional="show" string="Ưu tiên"/>
+                    <field name="task_code" string="Mã công việc"/>
+                    <field name="project_id" string="Nhóm công việc" optional="show"/>
+                    <field name="assignment_detail" string="Nội dung" widget="char" optional="show"/>
+                    <field name="assigner_id" string="Lãnh đạo" widget="many2one_avatar_user"/>
+                    <field name="user_ids" string="Xử lý chính" widget="many2many_tags"/>
+                    <field name="collaborator_ids" string="Phối hợp" widget="many2many_tags" optional="show"/>
+                    <field name="date_deadline" string="Hạn cuối" widget="remaining_days" optional="show"/>
+                    <field name="task_state_kpi" widget="badge"
+                           decoration-info="task_state_kpi == 'in_progress'"
+                           decoration-warning="task_state_kpi == 'waiting'"
+                           decoration-success="task_state_kpi == 'done'"
+                           string="Trạng thái"/>
+                    <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}" optional="hide" string="Thẻ"/>
+                </list>
+            </field>
+        </record>
+    </data>
+</odoo>

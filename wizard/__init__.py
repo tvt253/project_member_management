@@ -1,0 +1,3 @@
+from . import project_task_kpi_report_base
+from . import project_task_kpi_individual_report_wizard
+from . import project_task_kpi_department_report_wizard
